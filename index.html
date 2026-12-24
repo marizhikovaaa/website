@@ -1,0 +1,1175 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Scrapbook ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --burgundy:#6b1520;
+  --dark:#4f0e16;
+  --cream:#fcf9f2;
+  --paper:#f7eedc;
+  --peach:#faebd7;
+  --text:#38181c;
+  --muted:#7a686a;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  min-height:100vh;
+  background-color:var(--burgundy);
+  background-image:radial-gradient(rgba(255,255,255,.4) 1.5px,transparent 1.5px);
+  background-size:22px 22px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  color:var(--text);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:24px 12px;
+  overflow-x:hidden;
+}
+
+.main-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.6rem);
+  color:white;
+  letter-spacing:3px;
+  text-align:center;
+  margin-bottom:22px;
+  text-shadow:0 4px 14px #0005;
+}
+
+.card {
+  width:100%;
+  max-width:900px;
+  min-height:540px;
+  background:var(--cream);
+  background-image:radial-gradient(rgba(107,21,32,.07) 1px,transparent 1px);
+  background-size:16px 16px;
+  border:8px solid #d4cfc7;
+  box-shadow:0 20px 50px #0005;
+  padding:36px 30px 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+  text-align:center;
+}
+
+.step {
+  display:none;
+  width:100%;
+  flex:1;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  animation:fade .4s ease;
+}
+
+.step.active {display:flex}
+
+@keyframes fade {
+  from {opacity:0;transform:translateY(8px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.top-divider {
+  width:65px;
+  height:3px;
+  background:var(--burgundy);
+  border-radius:3px;
+  margin:0 auto 22px;
+}
+
+h2,h3 {font-family:'Playfair Display',serif}
+
+.serif-heading {
+  font-size:clamp(2rem,4vw,2.7rem);
+  line-height:1.2;
+  margin-bottom:24px;
+}
+
+button {font-family:inherit}
+
+.btn {
+  border:0;
+  border-radius:999px;
+  padding:13px 27px;
+  font-size:1rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn:hover {transform:translateY(-3px)}
+
+.btn-red {
+  background:var(--burgundy);
+  color:white;
+  box-shadow:0 5px 15px #6b152033;
+}
+
+.btn-red:hover {background:var(--dark)}
+
+.btn-light {
+  background:var(--peach);
+  color:var(--text);
+  border:1px solid #e6d3ba;
+  box-shadow:0 4px 12px #0000000c;
+}
+
+.btn-light:hover {background:#f3dcc0}
+
+.btn.small {padding:10px 20px;font-size:.9rem}
+
+.nav-row {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:26px;
+}
+
+.polaroid {
+  background:white;
+  padding:12px 12px 27px;
+  box-shadow:0 10px 25px #00000020;
+  border:1px solid #ece7df;
+}
+
+.polaroid img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.intro-grid,.letter-layout {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:35px;
+  flex-wrap:wrap;
+  width:100%;
+}
+
+.cat-polaroid {
+  width:250px;
+  height:270px;
+  transform:rotate(-3deg);
+}
+
+.intro-text-block {max-width:370px}
+
+.intro-buttons {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.warning {
+  color:var(--muted);
+  font-size:.85rem;
+  margin-top:12px;
+  min-height:20px;
+}
+
+/* ЗЛОЙ КОТ */
+
+.angry-cat-popup {
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+  margin-top:20px;
+  animation:fade .4s ease;
+}
+
+.angry-cat-popup.show {
+  display:flex;
+}
+
+.angry-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,2.7rem);
+  color:var(--burgundy);
+  line-height:1.2;
+  margin:0;
+}
+
+.angry-cat-popup img {
+  width:250px;
+  height:220px;
+  object-fit:cover;
+  border-radius:10px;
+  box-shadow:0 8px 25px #0003;
+}
+
+.angry-buttons {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.paper-note {
+  background:var(--paper);
+  background-image:repeating-linear-gradient(
+    transparent,transparent 27px,
+    #6b152015 28px
+  );
+  padding:25px;
+  max-width:390px;
+  text-align:left;
+  box-shadow:0 10px 25px #00000015;
+  transform:rotate(1deg);
+  border:1px solid #e6d8c3;
+}
+
+.paper-note p {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:1rem;
+  line-height:1.75;
+}
+
+.paper-note h4 {margin-bottom:12px}
+
+.childhood-polaroid {
+  width:235px;
+  height:270px;
+  transform:rotate(-3deg);
+}
+
+.side-gallery {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin:20px 0;
+}
+
+.side-photo {
+  width:125px;
+  height:145px;
+  transform:rotate(-4deg);
+  background:transparent;
+  padding:0;
+  border:none;
+  box-shadow:0 6px 18px #0002;
+  overflow:hidden;
+  border-radius:8px;
+}
+
+.side-photo:nth-child(2) {transform:rotate(3deg)}
+.side-photo:nth-child(3) {transform:rotate(-2deg)}
+
+.memories-row {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:18px;
+  margin:20px 0;
+}
+
+.mem-card {
+  width:185px;
+  padding:0;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+}
+
+.mem-card img {
+  height:175px;
+  margin-bottom:8px;
+  border-radius:8px;
+  box-shadow:0 6px 18px #0002;
+}
+
+.mem-card span {
+  font-family:'Caveat',cursive;
+  font-size:1.3rem;
+}
+
+.mem-1 {transform:rotate(-4deg)}
+.mem-2 {transform:rotate(2deg)}
+.mem-3 {transform:rotate(-3deg)}
+
+.italic-sub {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  color:var(--muted);
+  font-size:1.1rem;
+}
+
+.section-tag {
+  font-weight:700;
+  letter-spacing:2px;
+  font-size:1.2rem;
+  margin-bottom:10px;
+}
+
+/* ВИДЕО */
+
+.video-polaroid {
+  width:min(100%,520px);
+  background:white;
+  padding:14px 14px 25px;
+  box-shadow:0 12px 30px #00000025;
+  transform:rotate(-1deg);
+}
+
+.video-cover {
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  cursor:pointer;
+  background:#d8b8a8;
+}
+
+.video-cover img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:.3s;
+}
+
+.video-cover:hover img {transform:scale(1.05)}
+
+.play-button {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:76px;
+  height:76px;
+  background:#6b1520dd;
+  border:3px solid white;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:30px;
+  padding-left:5px;
+  box-shadow:0 5px 20px #0005;
+}
+
+.video-caption {
+  font-family:'Caveat',cursive;
+  font-size:1.6rem;
+  margin-top:12px;
+}
+
+.video-hint {
+  color:var(--muted);
+  font-size:.8rem;
+  margin-top:8px;
+}
+
+/* ТОРТ */
+
+.cake-wrapper {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin:45px 0 20px;
+}
+
+.candles-row {
+  display:flex;
+  gap:28px;
+  margin-bottom:-4px;
+  z-index:2;
+}
+
+.candle {
+  width:15px;
+  height:52px;
+  position:relative;
+  cursor:pointer;
+  border-radius:3px;
+  background:repeating-linear-gradient(
+    -45deg,white,white 5px,#d96b84 5px,#d96b84 10px
+  );
+}
+
+.flame {
+  position:absolute;
+  width:17px;
+  height:25px;
+  top:-27px;
+  left:-1px;
+  border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  background:radial-gradient(circle at 50% 70%,#fff799 10%,#ffb732 55%,#ff6a00 100%);
+  box-shadow:0 0 15px #ffb732;
+  animation:flicker .6s infinite alternate;
+  transition:.2s;
+}
+
+@keyframes flicker {
+  from {transform:scale(1) rotate(-3deg)}
+  to {transform:scale(1.1) rotate(3deg)}
+}
+
+.candle.out .flame {
+  opacity:0;
+  transform:scale(.1);
+}
+
+/* ДЫМ */
+
+.smoke {
+  position:absolute;
+  left:50%;
+  top:-36px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:rgba(130,125,125,.55);
+  filter:blur(3px);
+  pointer-events:none;
+  animation:smokeRise 1.5s ease-out forwards;
+}
+
+@keyframes smokeRise {
+  0% {opacity:.7;transform:translate(0,0) scale(.5)}
+  50% {opacity:.45;transform:translate(8px,-25px) scale(1.5)}
+  100% {opacity:0;transform:translate(-8px,-65px) scale(2.5)}
+}
+
+.cake-top {
+  width:205px;
+  height:45px;
+  background:#f598d0;
+  border-radius:14px 14px 0 0;
+}
+
+.cake-base {
+  width:245px;
+  height:65px;
+  background:#e5c697;
+  border-radius:10px 10px 6px 6px;
+}
+
+/* ПОДАРКИ */
+
+.gift-grid {
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:28px;
+  margin:30px 0 15px;
+}
+
+.gift-item {
+  width:145px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.gift-item:hover {transform:translateY(-8px) rotate(-2deg)}
+
+.gift-box {
+  position:relative;
+  width:115px;
+  height:100px;
+  margin:0 auto 15px;
+  background:linear-gradient(135deg,#9b2534,#64101d);
+  border-radius:5px;
+  box-shadow:0 12px 20px #00000025;
+}
+
+.gift-box::before {
+  content:"";
+  position:absolute;
+  top:-5px;
+  left:-5px;
+  width:125px;
+  height:18px;
+  background:#b73c4d;
+  border-radius:4px;
+  box-shadow:0 3px 5px #0002;
+}
+
+.gift-box::after {
+  content:"";
+  position:absolute;
+  top:0;
+  left:47px;
+  width:20px;
+  height:100%;
+  background:linear-gradient(90deg,#e8c68c,#f6dfae,#d9b478);
+}
+
+.gift-bow {
+  position:absolute;
+  z-index:3;
+  top:-27px;
+  left:33px;
+  width:50px;
+  height:30px;
+}
+
+.gift-bow::before,.gift-bow::after {
+  content:"";
+  position:absolute;
+  width:25px;
+  height:23px;
+  border:7px solid #e8c68c;
+  border-radius:50% 50% 10% 50%;
+}
+
+.gift-bow::before {left:0;transform:rotate(25deg)}
+.gift-bow::after {right:0;transform:rotate(65deg)}
+
+.gift-label {
+  font-family:'Caveat',cursive;
+  font-size:1.3rem;
+}
+
+.gift-message {
+  display:none;
+  max-width:570px;
+  background:var(--paper);
+  border:1px dashed var(--burgundy);
+  padding:20px;
+  border-radius:12px;
+  margin:15px auto;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  line-height:1.7;
+  animation:fade .3s;
+}
+
+.gift-message.show {display:block}
+
+/* ВИКТОРИНА */
+
+.quiz-question {
+  font-size:1.8rem;
+  margin:20px 0;
+}
+
+.quiz-options {
+  width:100%;
+  max-width:460px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.quiz-options button {
+  width:100%;
+  border-radius:14px;
+}
+
+/* ФИНАЛ */
+
+.final-note-card {
+  max-width:600px;
+  background:var(--paper);
+  border:1px solid #e6d8c3;
+  padding:35px;
+  box-shadow:0 14px 32px #00000020;
+  transform:rotate(-1deg);
+}
+
+.final-note-card h2 {
+  font-size:2.2rem;
+  margin-bottom:16px;
+}
+
+.final-note-card p {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  line-height:1.75;
+  margin-bottom:16px;
+}
+
+.certificate-link {
+  display:inline-block;
+  margin-top:15px;
+  padding:15px 25px;
+  background:var(--burgundy);
+  color:white;
+  text-decoration:none;
+  border-radius:12px;
+  font-weight:700;
+  box-shadow:0 6px 18px #6b152044;
+  transition:.2s;
+}
+
+.certificate-link:hover {
+  background:var(--dark);
+  transform:scale(1.04);
+}
+
+.footer-credit {
+  margin-top:25px;
+  font-size:.7rem;
+  letter-spacing:2px;
+  color:#9e9495;
+}
+
+/* САЛЮТ */
+
+.confetti {
+  position:fixed;
+  width:9px;
+  height:14px;
+  top:-20px;
+  z-index:999;
+  pointer-events:none;
+  animation:fall linear forwards;
+}
+
+@keyframes fall {
+  to {transform:translateY(110vh) rotate(850deg)}
+}
+
+.firework {
+  position:fixed;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  z-index:998;
+  pointer-events:none;
+  animation:firework 1.2s ease-out forwards;
+}
+
+@keyframes firework {
+  0% {transform:translate(0,0) scale(.3);opacity:1}
+  100% {transform:translate(var(--x),var(--y)) scale(0);opacity:0}
+}
+
+@media(max-width:600px) {
+  body {padding:15px 8px}
+  .main-title {font-size:2rem}
+  .card {padding:25px 13px 20px;min-height:570px}
+  .cat-polaroid {width:190px;height:210px}
+  .intro-grid {gap:24px}
+  .childhood-polaroid {width:190px;height:220px}
+  .side-photo {width:95px;height:110px}
+  .mem-card {width:135px}
+  .mem-card img {height:125px}
+  .gift-grid {gap:15px}
+  .gift-item {width:105px}
+  .gift-box {transform:scale(.85)}
+  .final-note-card {padding:23px 17px}
+  .final-note-card h2 {font-size:1.8rem}
+  .nav-row {gap:9px}
+  .angry-cat-popup img {width:190px;height:170px}
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="main-title">HAPPY BIRTHDAY ♡</h1>
+
+<div class="card">
+
+<!-- 1. ПРИВЕТСТВИЕ -->
+
+<div id="step-1" class="step active">
+  <div class="intro-grid">
+
+    <div class="polaroid cat-polaroid">
+      <img src="birthday-cat.jpg" alt="Birthday cat">
+    </div>
+
+    <div class="intro-text-block">
+
+      <div id="intro-content">
+        <h2 class="serif-heading">
+          I have made<br>smth for<br>you... Do you<br>wanna see it?
+        </h2>
+
+        <div class="intro-buttons">
+          <button class="btn btn-red" onclick="goToStep(2)">YES!! ♡</button>
+          <button id="no-btn" class="btn btn-red small" onclick="handleNoClick()">
+            No
+          </button>
+        </div>
+      </div>
+
+      <!-- ПОЯВЛЯЕТСЯ ПОСЛЕ НАЖАТИЯ NO -->
+
+      <div id="angry-cat-popup" class="angry-cat-popup">
+
+        <h2 class="serif-heading angry-title">
+          HOW YOU DARE!!!!
+        </h2>
+
+        <img src="angry-cat.jpg" alt="Angry cat">
+
+        <div class="angry-buttons">
+          <button class="btn btn-red" onclick="goToStep(2)">
+            YES!! ♡
+          </button>
+
+          <button class="btn btn-red" onclick="goToStep(2)">
+            YES, OF COURSE!! ♡
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 2. ВИДЕО -->
+
+<div id="step-2" class="step">
+  <div class="top-divider"></div>
+
+  <h2 class="serif-heading">HAPPY BIRTHDAY</h2>
+
+  <div class="video-polaroid">
+    <div class="video-cover" onclick="openVideo()">
+      <img src="video-preview.jpg" alt="Video preview">
+      <div class="play-button">▶</div>
+    </div>
+    <div class="video-caption"></div>
+  </div>
+
+  <p class="video-hint">"Это неправда)</p>
+
+  <div class="nav-row">
+    <button class="btn btn-red small" onclick="goToStep(1)">← Back</button>
+    <button class="btn btn-light" onclick="goToStep(3)">Next →</button>
+  </div>
+</div>
+
+<!-- 3. ПИСЬМО -->
+
+<div id="step-3" class="step">
+  <div class="top-divider"></div>
+  <h2 class="serif-heading">A letter for you ♡</h2>
+
+  <div class="letter-layout">
+    <div class="polaroid childhood-polaroid">
+      <img src="childhood.jpg" alt="Childhood photo">
+    </div>
+
+    <div class="paper-note">
+      <h4>Дорогая Кристина</h4>
+      <p>
+        С твоим днем!!! Я досих пор в шоке что всем нам уже больше 20... Самое главное крепкого здоровья, а все остальное само придет. Даже посчитать сложно как долго мы дружим, поэтому надо дружить еще дольше, чтобы еще труднее считать было. Так что будь счастива, и пусть все будет хорошо! С нетерпением жду нашей встречи в Нижнем)
+      </p>
+    </div>
+  </div>
+
+  <div class="side-gallery">
+    <div class="polaroid side-photo"><img src="photo-1.jpg" alt="Photo 1"></div>
+    <div class="polaroid side-photo"><img src="photo-2.jpg" alt="Photo 1"></div>
+    <div class="polaroid side-photo"><img src="photo-3.jpg" alt="Photo 1"></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-red small" onclick="goToStep(2)">← Back</button>
+    <button class="btn btn-light" onclick="goToStep(4)">There is more... →</button>
+  </div>
+</div>
+
+<!-- 4. ВОСПОМИНАНИЯ -->
+
+<div id="step-4" class="step">
+  <div class="top-divider"></div>
+  <div class="section-tag">MEMORIES ✨</div>
+
+  <div class="memories-row">
+    <div class="polaroid mem-card mem-1">
+      <img src="memory-1.jpg" alt="Memory 1">
+      <span></span>
+    </div>
+
+    <div class="polaroid mem-card mem-2">
+      <img src="memory-2.jpg" alt="Memory 2">
+      <span></span>
+    </div>
+
+    <div class="polaroid mem-card mem-3">
+      <img src="memory-3.jpg" alt="Memory 3">
+      <span></span>
+    </div>
+  </div>
+
+  <p class="italic-sub"></p>
+
+  <div class="nav-row">
+    <button class="btn btn-red small" onclick="goToStep(3)">← Back</button>
+    <button class="btn btn-light" onclick="goToStep(5)">Next →</button>
+  </div>
+</div>
+
+<!-- 5. ТОРТ -->
+
+<div id="step-5" class="step">
+  <div class="top-divider"></div>
+  <h2 class="serif-heading">Make a wish! ✨</h2>
+
+  <p class="italic-sub">Нажми на каждую свечку, чтобы задуть её ♡</p>
+
+  <div class="cake-wrapper">
+    <div class="candles-row">
+      <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+      <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+      <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+    </div>
+    <div class="cake-top"></div>
+    <div class="cake-base"></div>
+  </div>
+
+  <p id="candle-status" class="warning">3 свечки всё ещё горят. Make a wish! 🕯️</p>
+
+  <div id="wish-next-wrap" class="nav-row" style="display:none">
+    <button class="btn btn-light" onclick="goToStep(6)">Wish sent! ✨</button>
+  </div>
+</div>
+
+<!-- 6. ПОДАРКИ -->
+
+<div id="step-6" class="step">
+  <div class="top-divider"></div>
+
+  <h2 class="serif-heading">Gifts for you!! 🎀</h2>
+  <p class="italic-sub">♡</p>
+
+  <div class="gift-grid">
+
+    <div class="gift-item" onclick="openGift(0)">
+      <div class="gift-box"><div class="gift-bow"></div></div>
+      <div class="gift-label">For your dreams</div>
+    </div>
+
+    <div class="gift-item" onclick="openGift(1)">
+      <div class="gift-box"><div class="gift-bow"></div></div>
+      <div class="gift-label">For your happiness</div>
+    </div>
+
+    <div class="gift-item" onclick="openGift(2)">
+      <div class="gift-box"><div class="gift-bow"></div></div>
+      <div class="gift-label">For your heart</div>
+    </div>
+
+  </div>
+
+  <div id="gift-message" class="gift-message"></div>
+
+  <div class="nav-row">
+    <button class="btn btn-red small" onclick="goToStep(5)">← Back</button>
+    <button class="btn btn-light" onclick="goToStep(7)">Next →</button>
+  </div>
+</div>
+
+<!-- 7. ВИКТОРИНА -->
+
+<div id="step-7" class="step">
+  <div class="top-divider"></div>
+
+  <p class="italic-sub">Оооочень сложные вопросы перед главным сюрпризом...</p>
+
+  <h3 id="quiz-q" class="quiz-question">какой сегодня день?</h3>
+
+  <div id="quiz-opts" class="quiz-options"></div>
+  <p id="quiz-feedback" class="warning"></p>
+</div>
+
+<!-- 8. ФИНАЛ -->
+
+<div id="step-8" class="step">
+  <div class="final-note-card">
+    <div style="font-size:2.4rem;margin-bottom:12px">🍰 🌷 🎀</div>
+
+    <h2>С ДНЕМ РОЖДЕНИЯ!</h2>
+
+    <p>
+      Пусть все задуманое воплощается в жизнь, мечты сбываются, а рядом всегда будут
+      хорошие люди.
+      Ты заслуживаешь всего самого прекрасного.
+      С днём рождения, моя хорошая! ♡
+    </p>
+
+    <p>
+      Не смогла выбрать среди книг, поэтому решила, что ты сможешь сама себе что-нибудь выбрать ♡
+    </p>
+
+    <p style="font-size:.9rem;color:var(--muted)">
+    </p>
+
+    <a class="certificate-link"
+       href="https://example.com/certificate"
+       target="_blank"
+       rel="noopener noreferrer"
+       onclick="celebrate()">
+       Открыть СЕРТИФИКАТ 🎁
+    </a>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-light" onclick="restartAll()">Restart? ↻</button>
+  </div>
+</div>
+
+<div class="footer-credit">HANDMADE WITH LOVE · JUST FOR YOU ♡</div>
+</div>
+
+<script>
+
+/* ССЫЛКА НА ВИДЕО */
+
+const VIDEO_URL =
+"https://yandex.ru/video/preview/8997697053655921214?utm_medium=social&utm_campaign=share";
+
+function openVideo() {
+  window.open(VIDEO_URL, "_blank", "noopener,noreferrer");
+}
+
+/* ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ */
+
+function goToStep(number) {
+  document.querySelectorAll(".step").forEach(step => {
+    step.classList.remove("active");
+  });
+
+  document.getElementById("step-" + number).classList.add("active");
+
+  if (number === 7) loadQuiz();
+  if (number === 8) celebrate();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* КНОПКА NO */
+
+function handleNoClick() {
+  document.getElementById("intro-content").style.display = "none";
+
+  document.getElementById("angry-cat-popup")
+    .classList.add("show");
+}
+
+/* ЗАДУВАЕМ СВЕЧИ И ДОБАВЛЯЕМ ДЫМ */
+
+function blowCandle(candle) {
+  if (candle.classList.contains("out")) return;
+
+  candle.classList.add("out");
+
+  for (let i = 0; i < 3; i++) {
+    const smoke = document.createElement("div");
+    smoke.className = "smoke";
+    smoke.style.animationDelay = (i * 0.15) + "s";
+    candle.appendChild(smoke);
+
+    setTimeout(() => smoke.remove(), 2000);
+  }
+
+  const remaining =
+    document.querySelectorAll(".candle:not(.out)").length;
+
+  const status = document.getElementById("candle-status");
+
+  if (remaining > 0) {
+    status.textContent =
+      remaining + " свечки ещё горят. Make a wish! 🕯️";
+  } else {
+    status.textContent = "YOUR WISH IS ON ITS WAY!! ✨";
+
+    document.getElementById("wish-next-wrap").style.display = "flex";
+
+    setTimeout(celebrate, 300);
+  }
+}
+
+/* ПОДАРКИ С ПОЖЕЛАНИЯМИ */
+
+const gifts = [
+  "✨Легких сессий и ноль депрессий",
+
+  " Много денег",
+
+  "Чаще видеться с нами. Приезжай в Москву"
+];
+
+function openGift(index) {
+  const message = document.getElementById("gift-message");
+
+  message.textContent = gifts[index];
+  message.classList.add("show");
+
+  launchConfetti();
+}
+
+/* ВИКТОРИНА */
+
+const quizData = [
+  {
+    q: "какой сегодня день?",
+    options: [
+      {text:"День рождения у очень хорошего человека ♡",correct:true},
+      {text:"Christmas",correct:false},
+      {text:"25 декабря",correct:false}
+    ]
+  }
+];
+
+let currentQ = 0;
+
+function loadQuiz() {
+  currentQ = 0;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const question = quizData[currentQ];
+
+  document.getElementById("quiz-q").textContent = question.q;
+  document.getElementById("quiz-feedback").textContent = "";
+
+  const container = document.getElementById("quiz-opts");
+  container.innerHTML = "";
+
+  question.options.forEach(option => {
+    const button = document.createElement("button");
+
+    button.className = "btn btn-light";
+    button.textContent = option.text;
+
+    button.onclick = () => {
+      if (option.correct) {
+        currentQ++;
+
+        if (currentQ < quizData.length) {
+          renderQuestion();
+        } else {
+          goToStep(8);
+        }
+      } else {
+        document.getElementById("quiz-feedback").textContent =
+          "Не-а, попробуй ещё раз! 😉";
+      }
+    };
+
+    container.appendChild(button);
+  });
+}
+
+/* САЛЮТ И МИШУРА */
+
+function launchConfetti() {
+  const colors = [
+    "#6b1520","#f598d0","#ffd166",
+    "#ffffff","#e3c08d","#ff8c69"
+  ];
+
+  for (let i = 0; i < 65; i++) {
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.backgroundColor =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    piece.style.animationDuration =
+      (Math.random() * 2 + 2) + "s";
+
+    piece.style.transform =
+      "rotate(" + Math.random() * 360 + "deg)";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 4500);
+  }
+}
+
+function launchFirework() {
+  const colors = [
+    "#ffd166","#f598d0","#ffffff",
+    "#e3c08d","#ff8c69"
+  ];
+
+  for (let burst = 0; burst < 5; burst++) {
+    setTimeout(() => {
+      const centerX = 15 + Math.random() * 70;
+      const centerY = 15 + Math.random() * 40;
+
+      for (let i = 0; i < 22; i++) {
+        const spark = document.createElement("div");
+
+        spark.className = "firework";
+
+        const angle = (Math.PI * 2 * i) / 22;
+        const distance = 55 + Math.random() * 75;
+
+        spark.style.left = centerX + "vw";
+        spark.style.top = centerY + "vh";
+        spark.style.backgroundColor =
+          colors[Math.floor(Math.random() * colors.length)];
+
+        spark.style.setProperty("--x",
+          Math.cos(angle) * distance + "px");
+
+        spark.style.setProperty("--y",
+          Math.sin(angle) * distance + "px");
+
+        document.body.appendChild(spark);
+
+        setTimeout(() => spark.remove(), 1400);
+      }
+    }, burst * 350);
+  }
+}
+
+function celebrate() {
+  launchConfetti();
+  launchFirework();
+}
+
+/* ПОВТОРНОЕ ПРОХОЖДЕНИЕ */
+
+function restartAll() {
+  document.getElementById("intro-content").style.display = "block";
+
+  document.getElementById("angry-cat-popup")
+    .classList.remove("show");
+
+  document.querySelectorAll(".candle").forEach(candle => {
+    candle.classList.remove("out");
+    candle.querySelectorAll(".smoke").forEach(smoke => smoke.remove());
+  });
+
+  document.getElementById("candle-status").textContent =
+    "3 свечки всё ещё горят. Make a wish! 🕯️";
+
+  document.getElementById("wish-next-wrap").style.display = "none";
+
+  document.getElementById("gift-message").classList.remove("show");
+
+  goToStep(1);
+}
+
+</script>
+</body>
+</html>
+```
